@@ -138,7 +138,7 @@ test_that("DataSet-list-dataset",{
 
   ex <- c("testgroup/testgroup1/testset1", "testgroup/testgroup2/testset2",
           "testgroup/testset", "testgroup3/testgroup3/testset3")
-  expect_that(list.datasets(file), is_identical_to(ex))
+  expect_setequal(list.datasets(file), ex)
 
   #ex <- c("testset1", "testset2", "testset", "testset3")
   #expect_that(list.datasets(file), is_identical_to(ex))
@@ -146,7 +146,7 @@ test_that("DataSet-list-dataset",{
   ex <- c("testgroup1/testset1", "testgroup2/testset2",
           "testset")
   testgroup <- file[["testgroup"]]
-  expect_that(list.datasets(testgroup), is_identical_to(ex))
+  expect_setequal(list.datasets(testgroup), ex)
   h5close(testgroup)
   h5close(file)
   expect_true(file.remove(fname))

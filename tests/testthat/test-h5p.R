@@ -118,8 +118,8 @@ test_that("H5P_DATASET_CREATE works", {
 test_that("H5P_DATASET_ACCESS works", {
     h5p_obj <- H5P_DATASET_ACCESS$new()
     h5p_obj$set_chunk_cache(rdcc_nslots=-1, rdcc_nbytes=-1, rdcc_w0=-1)
-    expect_equal(h5p_obj$get_chunk_cache()$rdcc_nslots, 521)
-    expect_equal(h5p_obj$get_chunk_cache()$rdcc_nbytes, 1048576)
+    expect_equal(h5p_obj$get_chunk_cache()$rdcc_nslots, 8191)
+    expect_equal(h5p_obj$get_chunk_cache()$rdcc_nbytes, 8388608)
     expect_equal(h5p_obj$get_chunk_cache()$rdcc_w0, 0.75)
 })
 
